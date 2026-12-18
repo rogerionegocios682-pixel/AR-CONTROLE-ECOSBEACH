@@ -53,3 +53,5 @@ $('#logoutBtn').onclick=async()=>{try{await authFetch('/logout',{method:'POST'})
 $('#resetForm').onsubmit=async e=>{e.preventDefault();try{await authFetch('/user',{method:'PUT',body:JSON.stringify({password:new FormData(e.target).get('password')})});$('#resetMsg').textContent='Senha trocada. Entre com a nova senha.';session=null;store.set('session',null);setTimeout(()=>{$('#resetForm').hidden=true;$('#loginForm').hidden=false},1200)}catch(err){$('#resetMsg').textContent='Erro: '+err.message}};
 
 save();render();(async()=>{if(session?.access_token){try{await authFetch('/user');applyAuth()}catch{if(!await refreshSession())applyAuth()}}else applyAuth()})();
+
+$('#newUserForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#newUserMsg').textContent='Cadastrando...';try{await authFetch('/signup',{method:'POST',body:JSON.stringify({email:f.get('email').trim(),password:f.get('password')})});$('#newUserMsg').textContent='Usuário cadastrado. Se pedir confirmação, ele confirma pelo link no e-mail e já pode entrar.';e.target.reset()}catch(err){$('#newUserMsg').textContent='Não foi possível cadastrar: '+err.message}};
