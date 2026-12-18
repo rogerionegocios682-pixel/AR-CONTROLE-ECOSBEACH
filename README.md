@@ -9,7 +9,7 @@ Sistema mobile-first para 28 equipamentos: escritório, recepção, 2 no salão 
 4. Histórico: busca e filtros por serviço/período; o que, quando e quem fez.
 5. Configurações: logo, empresa, CNPJ validado, endereço, telefone, e-mail e responsável.
 
-Funciona em modo local para preview. Para sincronizar entre aparelhos, crie um **novo projeto Supabase exclusivo** (não reutilizar o PDV), execute `supabase/migrations/20261218_controle_ar.sql` no SQL Editor e informe no app, em Config → Conexão Supabase, apenas URL + chave anon/public. Nunca use service_role no navegador.
+Projeto Supabase configurado: `ar-ecosbeach` (`https://bpsuqauojfedyrjogmwv.supabase.co`), com SQL executado, chave publishable em `config.js` e leitura REST conferida com 28 equipamentos (AR-01 a AR-28). Essa chave é pública por desenho e pode ir no frontend; nunca use `service_role`/secret key no navegador.
 
 ## Preview local
 ```bash
