@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Controle de Ar-Condicionado</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><img id="companyLogo" alt=""><div><h1 id="companyTitle">Controle de Ar-Condicionado</h1><p id="syncStatus">Modo local — configure o Supabase para sincronizar</p></div></header>
+<main>
+<section id="tab-dashboard" class="tab active"><h2>Dashboard</h2><div class="cards" id="dashCards"></div><h3>Faltam manutenção nos últimos 30 dias</h3><div id="missingList" class="list"></div><h3>Setores com ar quebrado</h3><div id="brokenList" class="list"></div><h3>Últimos 3 técnicos</h3><div id="techList" class="list"></div></section>
+
+<section id="tab-manutencao" class="tab"><h2>Manutenção</h2><form id="maintForm">
+<label>Nome do técnico *<input name="technician_name" required autocomplete="name"></label>
+<label>CPF do técnico *<input name="technician_cpf" required inputmode="numeric" placeholder="000.000.000-00"></label>
+<label>Apartamento / setor *<select name="equipment_id" required></select></label>
+<label>Tipo de serviço *<select name="service_type" required><option>Limpeza de tela</option><option>Limpeza de condensadora</option><option>Troca de condensadora</option><option>Manutenção corretiva</option><option>Outro</option></select></label>
+<label>Situação do ar após o serviço<select name="equipment_status"><option value="funcionando">Funcionando</option><option value="quebrado">Quebrado</option><option value="manutencao">Em manutenção</option></select></label>
+<label>Foto do serviço<input type="file" accept="image/*" capture="environment" id="photoInput"></label><img id="photoPreview" class="preview" alt="">
+<label>Descrição do serviço *<textarea name="description" required rows="5" placeholder="O que foi feito, peças trocadas, observações..."></textarea></label>
+<button class="primary">Registrar manutenção</button><button type="button" id="pdfBtn">Gerar PDF da última manutenção</button><p id="maintMsg" role="status"></p></form></section>
+
+<section id="tab-cadastro" class="tab"><h2>Cadastro de ativos e equipamentos</h2><form id="equipForm"><input type="hidden" name="id">
+<label>Nome *<input name="name" required></label><label>Setor / apartamento *<input name="sector" required></label><label>Referência / patrimônio<input name="reference"></label><label>Capacidade (BTUs)<input name="btus" inputmode="numeric" placeholder="12000"></label><label>Marca<input name="brand"></label><label>Modelo<input name="model"></label><label>Data de compra<input type="date" name="purchase_date"></label><label>Status<select name="status"><option value="funcionando">Funcionando</option><option value="quebrado">Quebrado</option><option value="manutencao">Em manutenção</option><option value="inativo">Inativo</option></select></label><button class="primary">Salvar equipamento</button></form><div id="equipList" class="list"></div></section>
+
+<section id="tab-historico" class="tab"><h2>Histórico</h2><div class="filters"><input id="histSearch" placeholder="Buscar técnico, setor ou descrição"><select id="histType"><option value="">Todos os serviços</option><option>Limpeza de tela</option><option>Limpeza de condensadora</option><option>Troca de condensadora</option><option>Manutenção corretiva</option><option>Outro</option></select><input type="date" id="histFrom"><input type="date" id="histTo"></div><div id="historyList" class="list"></div></section>
+
+<section id="tab-config" class="tab"><h2>Configurações da empresa</h2><form id="configForm"><label>Logo da empresa<input type="file" accept="image/*" id="logoInput"></label><img id="logoPreview" class="preview" alt=""><label>Nome da empresa<input name="name"></label><label>CNPJ<input name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></label><label>Endereço<input name="address"></label><label>Telefone / WhatsApp<input name="phone"></label><label>E-mail<input type="email" name="email"></label><label>Responsável<input name="manager"></label><button class="primary">Salvar configurações</button><p id="configMsg"></p></form>
+<details><summary>Conexão Supabase (novo projeto)</summary><p>Cole somente a URL e a chave <b>anon/public</b> do novo projeto. Nunca cole service_role.</p><label>URL do projeto<input id="sbUrl" placeholder="https://xxxx.supabase.co"></label><label>Chave anon/public<textarea id="sbKey" rows="3"></textarea></label><button id="sbSave" type="button">Salvar conexão neste aparelho</button></details></section>
+</main>
+<nav><button data-tab="dashboard" class="active">Dashboard</button><button data-tab="manutencao">Manutenção</button><button data-tab="cadastro">Cadastro</button><button data-tab="historico">Histórico</button><button data-tab="config">Config</button></nav>
+<script src="logic.js"></script><script src="app.js"></script></body></html>
